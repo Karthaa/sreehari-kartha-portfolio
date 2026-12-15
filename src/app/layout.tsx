@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   description: site.description,
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
+  verification: { google: site.googleVerification },
   alternates: { canonical: "./" },
   openGraph: {
     title: `${site.name}, ${site.role}`,

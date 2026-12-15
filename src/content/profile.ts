@@ -33,6 +33,8 @@ export const site = {
   location: "Kochi, Kerala, India",
   /** The public address, without a slash at the end. Change it here if the site moves. */
   url: "https://sreeharikartha.vercel.app",
+  /** Proves to Google Search Console that the site is Sreehari's. Keep it. */
+  googleVerification: "YHXHqAQDs87n-PtUJoiVZfe08-vN5uQU424jHoJ3gg8",
   /** Other ways people write the name, so search engines connect them. Not shown on the page. */
   alsoKnownAs: ["Sreehari Kartha", "ശ്രീഹരി"],
   /** Shown by Google and in link previews. */
