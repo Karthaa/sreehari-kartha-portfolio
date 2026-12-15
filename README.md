@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sreehari S Kartha
 
-## Getting Started
+**AI and ML engineer in training, from Kochi, Kerala.** I build research pipelines, models and products, and I show the working.
 
-First, run the development server:
+[**sreeharikartha.vercel.app**](https://sreeharikartha.vercel.app)
+
+[LinkedIn](https://linkedin.com/in/sreehariskartha) | [GitHub](https://github.com/Karthaa) | [Email](mailto:sreehariskartha123@gmail.com) | [Resume](https://sreeharikartha.vercel.app/Sreehari-S-Kartha-Resume.pdf)
+
+[![The home page of Sreehari S Kartha's portfolio](docs/home.webp)](https://sreeharikartha.vercel.app)
+
+This repository is the source of my personal portfolio. It is where I show what I have built, how I tested it, and what it cannot do yet. I study Computer Science and Engineering (AI & ML) at Jain (Deemed-to-be University), Kochi, graduating in 2028, and work as an AI Engineer Intern at Orunbase.
+
+## Projects on the site
+
+| Project | What it is | Links |
+|---|---|---|
+| **Buddy2Trade** | A personal research system for Indian equities that is built to doubt its own results | [Case study](https://sreeharikartha.vercel.app/work/buddy2trade/) |
+| **Harvest Lens** | Crop yield forecasts for 30 Indian states, tested only on years the model had never seen | [Case study](https://sreeharikartha.vercel.app/work/harvest-lens/), [live](https://harvest-lens-opal.vercel.app), [code](https://github.com/Karthaa/harvest-lens) |
+| **SpaceGo** | Book any space in Kochi by the hour or the day, with an MCP server for AI assistants | [Case study](https://sreeharikartha.vercel.app/work/spacego/), [code](https://github.com/Karthaa/spacego-2) |
+| **Kshetra Sannidhi** | A source-backed record of Kerala temples, with a Malayalam calendar engine | [Case study](https://sreeharikartha.vercel.app/work/kshetra-sannidhi/), [live](https://kshetra-sannidhi.vercel.app), [code](https://github.com/Karthaa/kshetra-sannidhi) |
+
+## How it is built
+
+Next.js 16, React 19, TypeScript, Tailwind CSS 4, GSAP and Lenis, exported as a fully static site and hosted on Vercel. There is no server, database or tracking.
+
+Every drawing on the home page shows one mark for each real, counted thing: 11,000 tested variations, 7,874 forecasts, 64 venues, 126 temples.
+
+## Edit it, with or without AI
+
+All the words live in small files in `src/content/`. **[EDITING.md](EDITING.md) is the guidebook**: which file holds what, how to add a project, how to edit on GitHub in the browser, and messages to paste into any AI tool. AI coding tools read their rules from [AGENTS.md](AGENTS.md).
+
+## Run it
+
+Open a terminal in this folder (`portfolio`, the one with `package.json`), not the folder above it.
+
+You need Node 20.9+ (22 recommended).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run lint
+npm run build    # static site in ./out
+npx serve out    # preview the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`npm run check` lints, builds and checks every link. Vercel runs it too, so an edit that breaks something never replaces the live site.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Rules the content follows: no invented metrics, no fake buttons. A project shows **Visit live project** only when `live` is set, and **View source on GitHub** only when `source` is set; otherwise its `noLiveNote` / `noSourceNote` text is shown.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**The research paper is hidden** until it is verified. To show it, set `research.paper.verified = true` in `src/content/research.ts` and fill in `authors` and `status` exactly as the acceptance email states.
 
-## Learn More
+## Publishing
 
-To learn more about Next.js, take a look at the following resources:
+Every push to `main` goes live on Vercel by itself. If the address changes, update `url` in `src/content/profile.ts`: the sitemap, link previews and search data follow it.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## The design
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Colour** comes from the photographs: paddy field, hills, haze, temple door. Tokens are in `src/app/globals.css`; each project's palette is `colors` in its own file.
+- **Type** is Anek Latin (variable width and weight), with Anek Malayalam for the name in the footer.
+- **The counted drawings** (`src/components/work/CountField.tsx`) draw exactly one mark per real thing: 11,000 parameter variations, 7,874 tested forecasts, 64 venues, 126 temples. If a number changes, change `drawing.count` and the case study, both in that project's file.
 
-## Deploy on Vercel
+## Updating the resume
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Replace `public/Sreehari-S-Kartha-Resume.pdf` and keep the file name. Every Resume link points to it.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## How the motion works
+
+- `src/components/motion/SmoothScroll.tsx`: Lenis on desktop mouse and trackpad only, synced to GSAP. Touch and reduced motion use native scrolling.
+- `Hero.tsx`: the hilltop photo in two layers (`hill-plate.webp`, the empty valley, and `hill-cutout.webp`, the figure) with the name between them. Layers shift with the scroll and, on desktop, the pointer.
+- `Mist.tsx`: a small WebGL mist at a third of the resolution. It clears around the pointer, stops off screen, and is absent without WebGL.
+- `About.tsx`: the photo starts close on the face and opens out to the palms.
+- `Work.tsx`: one pinned scene per project; each next one slides over the last, which sinks back. Titles hold their lines while their weight changes.
+- `CountField.tsx`: drawings ease towards the scroll position and react to the pointer or a finger. They stop painting off screen, and slow machines paint every other frame.
+- `Road.tsx`: the road in Journey, measured from the list beside it, so adding an entry adds a milestone.
+- `Ink.tsx`: a heading that goes from hairline to heavy. Used twice; keep it rare.
+- Page changes: the project title travels into its case study (React `ViewTransition`, styled in `globals.css`). Browsers without support change page normally.
+- Phones: `short:` styles a phone held sideways and `stack:` the one-column layout (both defined in `globals.css`). Case study diagrams become a vertical list (`DiagramSteps.tsx`); keep it in step with `Diagrams.tsx`.
+- With reduced motion, everything is shown complete and still.
+
+## Use of this repository
+
+You are welcome to read the code and learn from it. The photographs, text, resume and case studies are mine, so please do not reuse them.
+
+Sreehari S Kartha, Kochi

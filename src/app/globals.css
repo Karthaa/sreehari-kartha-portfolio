@@ -1,26 +1,271 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Every colour comes from Sreehari's own photographs:
+   the paddy field, the hills, the haze over them, and the temple door. */
+@theme {
+  --color-forest: #10291d;
+  --color-leaf: #1c5238;
+  --color-paddy: #d5ec55;
+  --color-haze: #dce6e6;
+  --color-sky: #b4cfda;
+  --color-door: #7a1c18;
+  --color-lamp: #ffc247;
+  --color-paper: #fbfdf8;
+
+  --font-sans: var(--font-anek), ui-sans-serif, system-ui, sans-serif;
+  --font-ml: var(--font-anek-ml), var(--font-anek), sans-serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* A phone held sideways. */
+@custom-variant short (@media (max-height: 500px) and (orientation: landscape));
+/* One column: phones held upright and tablets. */
+@custom-variant stack (@media (max-width: 1023px) and (not ((max-height: 500px) and (orientation: landscape))));
 
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg: var(--color-paper);
+    --fg: var(--color-forest);
+    --pop: var(--color-door);
+  }
+  html {
+    background: var(--color-forest);
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--color-leaf) var(--color-haze);
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.5;
+    overflow-x: clip;
+    background: var(--bg);
+    color: var(--fg);
+  }
+  ::selection {
+    background: var(--color-paddy);
+    color: var(--color-forest);
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+@layer components {
+  /* A block that owns its palette. */
+  .tone {
+    background: var(--bg);
+    color: var(--fg);
+    --dim: color-mix(in srgb, var(--fg) 78%, var(--bg));
+    --rule: color-mix(in srgb, var(--fg) 28%, var(--bg));
+  }
+  .dim {
+    color: var(--dim);
+  }
+  .wrap {
+    width: 100%;
+    max-width: 1720px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 4.5rem);
+  }
+  /* Display type: Anek pulled narrow and heavy. */
+  .display {
+    font-stretch: 75%;
+    font-weight: 800;
+    line-height: 0.86;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .heading {
+    font-stretch: 80%;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3.25rem;
+    padding: 0.35rem 1.5rem 0.2rem;
+    font-weight: 650;
+    background: var(--fg);
+    color: var(--bg);
+    border: 2px solid var(--fg);
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  /* Hover colours only where there is a real hover, or they stick after a tap. */
+  @media (hover: hover) {
+    .btn:hover {
+      background: transparent;
+      color: var(--fg);
+    }
+  }
+  .btn:active {
+    opacity: 0.75;
+  }
+  .btn-line {
+    background: transparent;
+    color: var(--fg);
+  }
+  @media (hover: hover) {
+    .btn-line:hover {
+      background: var(--fg);
+      color: var(--bg);
+    }
+  }
+  .link {
+    position: relative;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.22em;
+    transition: text-underline-offset 0.2s;
+  }
+  /* A fingertip needs about 44px; the text stays where it is. */
+  @media (pointer: coarse) {
+    .link::after {
+      content: "";
+      position: absolute;
+      inset: -5px -8px;
+    }
+  }
+  .link:hover {
+    text-underline-offset: 0.34em;
+  }
+}
+
+/* ---------- Hero: the photo is a stage, the name stands between its layers ---------- */
+.hero {
+  --sw: max(100vw, 177.78svh);
+  height: 190svh;
+}
+.hero-stage {
+  position: absolute;
+  bottom: 0;
+  width: var(--sw);
+  aspect-ratio: 16 / 9;
+  left: clamp(100vw - var(--sw), 50vw - 0.475 * var(--sw), 0px);
+  transform-origin: 47.5% 100%;
+}
+/* A little wider than the screen, so the pointer can shift it without showing an edge. */
+.hero-back {
+  margin-inline: -1.5vw;
+  width: calc(var(--sw) + 3vw);
+}
+.hero-name {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(var(--sw) * 0.5625 * 0.425);
+  display: flex;
+  justify-content: center;
+  font-size: 27.4vw;
+  line-height: 0.7;
+  font-stretch: 75%;
+  font-weight: 800;
+  white-space: nowrap;
+  color: var(--color-paddy);
+  transform-origin: 50% 60%;
+}
+@media (max-width: 767px) {
+  .hero-name {
+    flex-direction: column;
+    align-items: center;
+    font-size: 50vw;
+    bottom: calc(var(--sw) * 0.5625 * 0.47);
+    line-height: 0.74;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero-name {
+    flex-direction: row;
+    font-size: min(21vw, 46svh);
+    line-height: 0.7;
+    bottom: calc(var(--sw) * 0.5625 * 0.425);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-name span span {
+    animation: ink 1.5s var(--ease-out-expo) both;
+    animation-delay: calc(var(--i) * 60ms);
+  }
+}
+@keyframes ink {
+  from {
+    font-weight: 100;
+  }
+  to {
+    font-weight: 800;
+  }
+}
+
+/* ---------- Work scenes: each one is pinned, and the next slides over it ---------- */
+.scene-inner {
+  min-height: 100svh;
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
+  .scene {
+    height: 325svh;
+  }
+  /* Less thumb work on a phone. */
+  @media (max-width: 767px) {
+    .scene {
+      height: 280svh;
+    }
+  }
+  /* A project without a drawing has less to wait for. */
+  .scene.scene-still {
+    height: 260svh;
+  }
+  .scene + .scene {
+    margin-top: -100svh;
+  }
+  .scene-inner {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+    contain: strict; /* a title changing weight never re-lays out the rest of the page */
+  }
+}
+/* ---------- Page changes: the project title carries you into its case study ---------- */
+::view-transition-group(.morph) {
+  animation-duration: 0.7s;
+  animation-timing-function: var(--ease-out-expo);
+}
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  width: 100%;
+  height: 100%;
+}
+/* The old title hands over early, so two weights never sit on top of each other for long. */
+::view-transition-old(.morph) {
+  animation-duration: 0.18s;
+}
+::view-transition-new(.morph) {
+  animation-duration: 0.25s;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  .hero {
+    height: 100svh;
+  }
 }

@@ -1,14 +1,23 @@
 {
-  "name": "portfolio",
+  "name": "sreehari-s-kartha-portfolio",
   "version": "0.1.0",
   "private": true,
+  "description": "Portfolio of Sreehari S Kartha, AI and ML engineer in training, Kochi",
+  "homepage": "https://sreeharikartha.vercel.app",
+  "author": "Sreehari S Kartha (https://sreeharikartha.vercel.app)",
+  "engines": {
+    "node": ">=20.9"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check": "eslint && next build && node scripts/check.mjs"
   },
   "dependencies": {
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"

@@ -1,3 +1,30 @@
+# Sreehari S Kartha, portfolio
+
+A finished, live-quality site. Most requests are content edits: make them in `src/content/` and leave the design alone.
+
+## Content edits
+
+- `EDITING.md` says which file holds what, and how to add a project. Read it first.
+- Change only what was asked. Do not restyle, rename files, add packages or edit components for a content change.
+- The types in `src/content/projects/types.ts` describe every project field.
+- Run `npm run check` when done. It must end with "All good".
+
+## Rules for the words
+
+- Never write a year of study, a semester, "currently" or an age. They go out of date. "present" in a date range is fine. The degree comes from `education` in `profile.ts`.
+- Never invent a fact, number, date, link or quote. Take them from the owner, the resume or the project's repository, and ask if one is missing. Dates must make sense together.
+- The name is exactly "Sreehari S Kartha". Use "they" if a pronoun is needed.
+- A `drawing` shows one mark per real counted thing. Its `count` must be a true number that the case study also states.
+- Leave out `live` or `source` when there is no public link. Never point a button at a placeholder.
+- `research.paper` stays `verified: false` until the owner supplies the acceptance letter.
+- Plain, short sentences. No hype.
+
+## Design edits, only when asked
+
+`README.md` explains the colours, type, drawings and motion. Keep reduced motion, keyboard focus and phone layouts working, and look at the page at 390 and 1440 pixels wide.
+
+Do not deploy, push or publish unless the owner asks for it.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
