@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Road } from "@/components/home/Road";
+import { Screen } from "@/components/home/Screen";
 import { Ink } from "@/components/motion/Ink";
 import { achievements, journey, journeyPhoto } from "@/content/journey";
 
@@ -19,6 +20,7 @@ export function Journey() {
             The road so far
           </Ink>
           <figure>
+            <Screen>
             <Image
               src={journeyPhoto.src}
               alt={journeyPhoto.alt}
@@ -27,6 +29,7 @@ export function Journey() {
               sizes="(min-width: 1024px) 36vw, 100vw"
               className="h-auto w-full"
             />
+            </Screen>
             <figcaption className="dim mt-3">{journeyPhoto.caption}</figcaption>
           </figure>
         </div>

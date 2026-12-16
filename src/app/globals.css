@@ -309,6 +309,33 @@ html.lenis body {
   }
 }
 
+/* ---------- The paper: one photo, taken apart ---------- */
+.layers {
+  --apart: 1;
+}
+.layers-stage {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  perspective: 1500px;
+}
+.layers-turn {
+  position: absolute;
+  inset: 12% 9% 8%;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--apart) * 10deg)) rotateY(calc(var(--apart) * -34deg));
+}
+.layers-sheet {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(calc(var(--z) * var(--apart) * clamp(70px, 11vw, 190px)));
+  outline: 2px solid rgb(213 236 85 / calc(var(--apart) * 0.9));
+}
+.layers-mist {
+  background:
+    radial-gradient(45% 30% at 25% 45%, #eef4f4b3, transparent),
+    radial-gradient(50% 26% at 75% 30%, #eef4f499, transparent);
+}
+
 /* ---------- The last shot: dusk ---------- */
 .dusk {
   /* Kept off the figure, so he stays clear as the sky changes. */
