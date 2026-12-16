@@ -12,12 +12,32 @@ export function Research() {
         </h2>
 
         {paper.verified ? (
-          <article className="mt-14 max-w-4xl">
-            <p className="font-semibold text-[var(--pop)]">
-              {paper.venue}, {paper.status}
-            </p>
-            <h3 className="heading mt-3 text-[clamp(1.9rem,3.4vw,3.4rem)]">{paper.title}</h3>
-            <p className="mt-3">{paper.authors}</p>
+          <article className="mt-14 lg:mt-20">
+            <p className="text-[1.2rem] font-semibold text-[var(--pop)]">{paper.status}</p>
+            <h3 className="heading mt-3 max-w-[30ch] text-[clamp(1.9rem,3.8vw,4rem)]">
+              {paper.title.split(/(\S+-\S+)/).map((part, i) =>
+                i % 2 ? (
+                  <span key={i} className="whitespace-nowrap">
+                    {part}
+                  </span>
+                ) : (
+                  part
+                ),
+              )}
+            </h3>
+            <div className="mt-6 grid gap-x-12 gap-y-4 lg:grid-cols-2">
+              <div className="max-w-[44ch] text-[1.2rem]">
+                <p className="font-semibold">{paper.venue}</p>
+                <p className="mt-2">{paper.role}</p>
+              </div>
+              <div className="max-w-[58ch]">
+                <p className="text-[1.2rem]">{paper.body}</p>
+                <a href={paper.link.href} target="_blank" rel="noreferrer" className="link mt-4 inline-block py-1 font-semibold">
+                  {paper.link.label}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </div>
+            </div>
           </article>
         ) : null}
 

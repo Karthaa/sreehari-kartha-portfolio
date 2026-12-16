@@ -5,10 +5,17 @@ export const journey: {
   when: string;
   title: string;
   org: string;
-  kind: "Experience" | "Education" | "Leadership" | "Hackathon";
+  kind: "Experience" | "Education" | "Leadership" | "Hackathon" | "Research";
   body: string;
   link?: { label: string; href: string };
 }[] = [
+  {
+    when: "Jan 2027",
+    title: "Research paper at IIT Madras",
+    org: "IRIS'27, International Research Conference on Computer Vision",
+    kind: "Research",
+    body: "Co-author, in a team of six, of a paper selected for poster presentation at the conference hosted by Shaastra, IIT Madras. The model splits single-camera video into 3D objects that can be edited one at a time.",
+  },
   {
     when: "Nov 2026 – present",
     title: "AI Engineer Intern",

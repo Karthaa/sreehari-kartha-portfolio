@@ -47,7 +47,7 @@ npx serve out    # preview the production build
 
 Rules the content follows: no invented metrics, no fake buttons. A project shows **Visit live project** only when `live` is set, and **View source on GitHub** only when `source` is set; otherwise its `noLiveNote` / `noSourceNote` text is shown.
 
-**The research paper is hidden** until it is verified. To show it, set `research.paper.verified = true` in `src/content/research.ts` and fill in `authors` and `status` exactly as the acceptance email states.
+**The research paper** is in `src/content/research.ts`. It has been selected for a poster presentation, not published. Change `status` when that changes, and keep "co-author": the other authors are not named.
 
 ## Publishing
 

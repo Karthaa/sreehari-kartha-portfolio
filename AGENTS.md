@@ -16,7 +16,7 @@ A finished, live-quality site. Most requests are content edits: make them in `sr
 - The name is exactly "Sreehari S Kartha". Use "they" if a pronoun is needed.
 - A `drawing` shows one mark per real counted thing. Its `count` must be a true number that the case study also states.
 - Leave out `live` or `source` when there is no public link. Never point a button at a placeholder.
-- `research.paper` stays `verified: false` until the owner supplies the acceptance letter.
+- `research.paper` is selected for a poster, not published. Say "co-author", do not name the others, and never write "published" or "presented" until the owner confirms it.
 - Plain, short sentences. No hype.
 
 ## Design edits, only when asked

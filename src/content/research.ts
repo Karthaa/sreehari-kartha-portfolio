@@ -1,7 +1,8 @@
 /**
  * Research shown on the site. Everything in `practice` is checkable in the
- * repositories. The paper stays hidden until its acceptance document and
- * author list have been checked: set `verified: true` and fill the fields.
+ * repositories. The paper was checked against its selection email and author
+ * list. Co-authors are not named, at Sreehari's request, so always say
+ * "co-author". Selection is not publication: never write "published" unless it is.
  */
 export const research = {
   practice: [
@@ -31,11 +32,13 @@ export const research = {
     },
   ],
   paper: {
-    verified: false,
+    verified: true,
     title:
       "Amodal 4D Layer Fields: Feed-Forward Decomposition of Monocular Video into Editable, Temporally Persistent 3D Object Layers",
-    venue: "IRIS 27",
-    authors: "",
-    status: "",
+    venue: "IRIS'27, International Research Conference on Computer Vision, IIT Madras",
+    status: "Paper selected for poster presentation, January 2027",
+    role: "Co-author, in a team of six from Jain (Deemed-to-be University), Kochi",
+    body: "One model that splits a single-camera video into separate 3D objects, including the sides the camera never saw, so an object edited once stays changed in every frame. On 999 synthetic test clips, training all its parts together gave small but significant gains over the same model trained in two stages. The shapes it recovers are still coarse.",
+    link: { label: "Visit the IRIS'27 site", href: "https://iris.shaastra.org/" },
   },
 };
