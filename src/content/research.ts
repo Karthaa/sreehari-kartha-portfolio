@@ -28,7 +28,7 @@ export const research = {
       project: "Buddy2Trade",
       href: "/work/buddy2trade",
       title: "Strategy research that tries not to fool itself",
-      body: "Parameter sweeps across 11,000+ variations, judged out of sample over four data splits, with Indian transaction costs modelled before any result is taken seriously. I publish no performance figures until paper trading backs them up.",
+      body: "Parameter sweeps across 11,000+ variations, judged out of sample over four data splits, with Indian transaction costs modelled before any result is taken seriously. Paper trading is going well so far; I publish no figures until the record is longer.",
     },
   ],
   paper: {

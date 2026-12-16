@@ -22,7 +22,7 @@ export const buddy2trade: Project = {
     label: "In development",
     tone: "progress",
     detail:
-      "Pipeline and backtesting engine built; strategies in paper-trading evaluation. Parts of the strategy catalogue are still specifications marked unvalidated.",
+      "Working, and in use as my own stock-analysis tool. Strategies are in paper trading, which is going well so far. Parts of the strategy catalogue are still specifications marked unvalidated.",
   },
   stack: [
     "Python",
@@ -133,8 +133,8 @@ export const buddy2trade: Project = {
       id: "status",
       title: "Where it stands",
       body: [
-        "The pipeline, the engine and the validation framework are built. Strategies are in paper-trading evaluation.",
-        "Not every strategy in the catalogue has been coded or backtested, and several are still specifications marked unvalidated. Backtest results are not live results, and I do not publish performance figures until forward evidence exists.",
+        "The pipeline, the engine and the validation framework are built and working, and I use them as my own stock-analysis tool. Strategies are in paper trading, which is going well so far.",
+        "Not every strategy in the catalogue has been coded or backtested, and several are still specifications marked unvalidated. Backtest results are not live results, and I do not publish performance figures until there is a longer forward record.",
       ],
     },
     {
