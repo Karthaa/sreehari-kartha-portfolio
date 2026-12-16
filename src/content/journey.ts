@@ -22,7 +22,7 @@ export const journey: {
     title: "AI Engineer Intern",
     org: "Orunbase",
     kind: "Experience",
-    body: "Built SpaceGo, a workspace rental marketplace with an MCP server for AI assistants, and moved its deployment from Vercel to Cloudflare Workers through Orunbase's Orun pipeline, where every merge deploys to stage, is smoke-tested, then goes to production. I stayed on after the first month.",
+    body: "Orunbase's first AI Engineer Intern, working in agentic development. I built SpaceGo, a workspace rental marketplace with an MCP server for AI assistants, by directing AI coding agents with tests and pull-request checks as guardrails. I also moved it from Vercel to Cloudflare Workers through Orunbase's Orun pipeline, where every merge deploys to stage, is smoke-tested, then goes to production.",
     link: { label: "Read the SpaceGo case study", href: "/work/spacego" },
   },
   {
