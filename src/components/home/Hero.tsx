@@ -6,6 +6,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { site } from "@/content/profile";
 import { Mist } from "@/components/home/Mist";
+import { Walk } from "@/components/home/Walk";
 import { ResumeLink } from "@/components/ui/ResumeLink";
 import { useSmoothScroll } from "@/components/motion/SmoothScroll";
 
@@ -23,11 +24,13 @@ const letters = (s: string, from: number) =>
  * of it. The name and the mist stand between them.
  * The shot: dawn breaks as the film bars open (CSS, plays once). Scrolling flies
  * the camera past the figure and through the name until mist fills the frame.
- * The mist ends in the colour of the next section, so the two join without a cut.
+ * Then he walks out of that mist. Its colour is the colour of the next section,
+ * so the two join without a cut.
  */
 export function Hero() {
   const root = useRef<HTMLElement>(null);
   const fog = useRef({ v: 0 });
+  const walk = useRef({ v: 0 });
   const { scrollTo } = useSmoothScroll();
 
   useEffect(() => {
@@ -42,7 +45,10 @@ export function Hero() {
         .to("[data-name]", { yPercent: -16, scale: 1.5, duration: 0.8 }, 0)
         .to("[data-name]", { autoAlpha: 0, duration: 0.2 }, 0.38)
         .to(fog.current, { v: 1, duration: 0.5 }, 0.14)
-        .to("[data-veil]", { opacity: 1, duration: 0.13 }, 0.44);
+        .to("[data-veil]", { opacity: 1, duration: 0.13 }, 0.44)
+        .to("[data-walk]", { opacity: 1, duration: 0.15 }, 0.5)
+        .to(walk.current, { v: 1, duration: 1.1 }, 0.5)
+        .to({}, { duration: 0.1 }, 1.6);
     });
     mm.add("(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)", () => {
       const el = root.current!;
@@ -103,6 +109,7 @@ export function Hero() {
         <div aria-hidden="true" className="hero-night" />
         <div aria-hidden="true" className="hero-sun" />
         <div aria-hidden="true" data-veil className="absolute inset-0 bg-haze opacity-0" />
+        <Walk p={walk} />
         <div aria-hidden="true" className="hero-bar top-0 origin-top" />
         <div aria-hidden="true" className="hero-bar bottom-0 origin-bottom" />
 

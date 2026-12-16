@@ -67,7 +67,7 @@ Replace `public/Sreehari-S-Kartha-Resume.pdf` and keep the file name. Every Resu
 
 - `src/components/motion/SmoothScroll.tsx`: Lenis on desktop mouse and trackpad only, synced to GSAP. Touch and reduced motion use native scrolling.
 - `Hero.tsx`: the hilltop photo in two layers (`hill-plate.webp`, the empty valley, and `hill-cutout.webp`, the figure) with the name between them. Layers shift with the scroll and, on desktop, the pointer.
-- The day (`cinematic-v2`): the page opens at dawn behind film bars (`.hero-night`, `.hero-sun`, `.hero-bar` in `globals.css`), the scroll flies past the figure into mist, the next section rises out of that mist (`.after-mist`), and the last photo falls to dusk (`.dusk`).
+- The day (`cinematic-v2`): the page opens at dawn behind film bars (`.hero-night`, `.hero-sun`, `.hero-bar` in `globals.css`), the scroll flies past the figure into mist, he walks out of it (`Walk.tsx`, frames in `public/media/walk/`), and the last photo falls to dusk (`.dusk`).
 - `Mist.tsx`: a small WebGL mist at a third of the resolution. It clears around the pointer, stops off screen, and is absent without WebGL.
 - `About.tsx`: the photo starts close on the face and opens out to the palms.
 - `Work.tsx`: one pinned scene per project; each next one grows from a small frame over the last, which sinks back. Titles hold their lines while their weight changes.
