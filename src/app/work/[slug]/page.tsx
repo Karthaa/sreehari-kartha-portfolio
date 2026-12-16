@@ -24,7 +24,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const p = getProject(slug);
-  return p ? { title: p.title, description: p.tagline, openGraph: { title: `${p.title} by ${site.name}`, description: p.tagline, url: `/work/${p.slug}/`, siteName: site.name, images: ["/og.png"] } } : {};
+  return p ? { title: p.title, description: p.tagline, openGraph: { title: `${p.title} by ${site.name}`, description: p.tagline, url: `/work/${p.slug}/`, siteName: site.name, images: ["/preview.jpg"] } } : {};
 }
 
 /** Titles wrap between words; one very long word shrinks to fit. */
