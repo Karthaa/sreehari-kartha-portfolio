@@ -57,9 +57,10 @@ export function Road() {
     const el = svg.current!;
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // Length 1000, not 1: GSAP rounds this value, so a length of 1 would jump from nothing to all.
       gsap.fromTo(
         el.querySelector("[data-lay]"),
-        { strokeDashoffset: 1 },
+        { strokeDashoffset: 1000 },
         { strokeDashoffset: 0, ease: "none", scrollTrigger: { trigger: el, start: "top 75%", end: "bottom 70%", scrub: 0.5 } },
       );
       el.querySelectorAll("[data-stone]").forEach((s, i) =>
@@ -87,7 +88,7 @@ export function Road() {
       {plan ? (
         <>
           <mask id="road-laid" maskUnits="userSpaceOnUse" x={-road} y="0" width={plan.w + road * 2} height={plan.h}>
-            <path data-lay d={plan.d} pathLength={1} strokeDasharray="1 1" fill="none" stroke="#fff" strokeWidth={road + 4} />
+            <path data-lay d={plan.d} pathLength={1000} strokeDasharray="1000 1000" fill="none" stroke="#fff" strokeWidth={road + 4} />
           </mask>
           <g mask="url(#road-laid)" fill="none">
             <path d={plan.d} stroke="var(--color-forest)" strokeWidth={road} />
