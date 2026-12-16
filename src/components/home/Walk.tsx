@@ -43,7 +43,9 @@ export function Walk({ p }: { p: RefObject<{ v: number }> }) {
 
     const load = async () => {
       // Every fourth frame first, so a fast scroll already has a walk to show.
-      const order = [0, 2, 1, 3].flatMap((o) => Array.from({ length: FRAMES }, (_, i) => i).filter((i) => i % 4 === o));
+      // Phones get every second frame: half the data, and the walk still reads smoothly.
+      const small = window.matchMedia("(max-width: 700px)").matches;
+      const order = (small ? [0, 2] : [0, 2, 1, 3]).flatMap((o) => Array.from({ length: FRAMES }, (_, i) => i).filter((i) => i % 4 === o));
       const next = async (): Promise<void> => {
         const i = order.shift();
         if (i === undefined || stopped) return;
@@ -74,7 +76,7 @@ export function Walk({ p }: { p: RefObject<{ v: number }> }) {
     <div data-walk aria-hidden="true" className="absolute inset-0 overflow-hidden opacity-0">
       <div className="walk-sun" />
       <div className="walk-mist" />
-      <canvas ref={ref} width={672} height={621} className="hero-walk" />
+      <canvas ref={ref} width={809} height={744} className="hero-walk" />
       <div className="walk-mist walk-mist-near" />
     </div>
   );
