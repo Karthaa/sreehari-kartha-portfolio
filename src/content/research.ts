@@ -1,8 +1,8 @@
 /**
  * Research shown on the site. Everything in `practice` is checkable in the
  * repositories. The paper was checked against its selection email and author
- * list. Co-authors are not named, at Sreehari's request, so always say
- * "co-author". Selection is not publication: never write "published" unless it is.
+ * list. At Sreehari's request it says "a team of five": no names, and no
+ * "author" or "co-author". Selection is not publication: never write "published" unless it is.
  */
 export const research = {
   practice: [
@@ -40,13 +40,13 @@ export const research = {
     presented: false,
     upcoming: {
       status: "Presenting at IIT Madras on 2 and 3 January 2027",
-      journey: "Co-author, in a team of six, of a paper selected for IRIS'27. We present the poster on 2 and 3 January 2027 at the conference hosted by Shaastra, IIT Madras.",
+      journey: "Our team of five had a paper selected for IRIS'27. We present the poster on 2 and 3 January 2027 at the conference hosted by Shaastra, IIT Madras.",
     },
     done: {
       status: "Presented at IIT Madras, 2 and 3 January 2027",
-      journey: "Co-author, in a team of six, of a paper presented as a poster on 2 and 3 January 2027 at IRIS'27, the conference hosted by Shaastra, IIT Madras.",
+      journey: "Our team of five presented a paper as a poster on 2 and 3 January 2027 at IRIS'27, the conference hosted by Shaastra, IIT Madras.",
     },
-    role: "Co-author, in a team of six from Jain (Deemed-to-be University), Kochi",
+    role: "Made in a team of five from Jain (Deemed-to-be University), Kochi",
     body: "One model that splits a single-camera video into separate 3D objects, including the sides the camera never saw, so an object edited once stays changed in every frame. On 999 synthetic test clips, training all its parts together gave small but significant gains over the same model trained in two stages. The shapes it recovers are still coarse.",
     link: { label: "Visit the IRIS'27 site", href: "https://iris.shaastra.org/" },
   },

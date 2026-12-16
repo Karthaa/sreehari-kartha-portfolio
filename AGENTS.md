@@ -16,7 +16,7 @@ A finished, live-quality site. Most requests are content edits: make them in `sr
 - The name is exactly "Sreehari S Kartha". Use "they" if a pronoun is needed.
 - A `drawing` shows one mark per real counted thing. Its `count` must be a true number that the case study also states.
 - Leave out `live` or `source` when there is no public link. Never point a button at a placeholder.
-- `research.paper` is selected for a poster, not published. Say "co-author", do not name the others, and never write "published" until the owner confirms it. `presented` flips to `true` by itself on 4 January 2027 (`.github/workflows/paper-presented.yml`); do not flip it earlier.
+- `research.paper` is selected for a poster, not published. Say "a team of five" on the site, not "author" or "co-author", do not name the others, and never write "published" until the owner confirms it. `presented` flips to `true` by itself on 4 January 2027 (`.github/workflows/paper-presented.yml`); do not flip it earlier.
 - Plain, short sentences. No hype.
 
 ## Design edits, only when asked
