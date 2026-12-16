@@ -16,9 +16,9 @@ export const education = {
 
 /** The closing section of the home page. Change it when the goal changes. */
 export const lookingFor = {
-  headline: "Looking for my next internship",
-  text: "AI and ML, data science or generative AI. I'm also glad to talk research or compare notes on a build.",
-  short: "AI/ML, data science and GenAI internships",
+  headline: "Open to AI/ML opportunities",
+  text: "AI and ML, data science or generative AI. I can join immediately for the right role. I'm also glad to talk research or compare notes on a build.",
+  short: "AI/ML, data science and GenAI roles",
 };
 
 export const site = {
