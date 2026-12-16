@@ -1,0 +1,51 @@
+# After the IRIS'27 conference (2 and 3 January 2027) this changes the paper on the site
+# from "Presenting" to "Presented" and pushes it, and Vercel publishes the change.
+# It tries on five mornings in case one run is missed. Once the switch is made, it does nothing.
+# To cancel the switch, delete this file before 4 January 2027.
+name: Mark the paper as presented
+
+on:
+  schedule:
+    - cron: "17 3 4-8 1 *" # 08:47 Indian time, 4 to 8 January
+  workflow_dispatch:
+  # Editing the switch rehearses it: everything runs except the push.
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/paper-presented.yml
+      - scripts/mark-presented.mjs
+
+permissions:
+  contents: write
+
+concurrency: paper-presented
+
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      REHEARSE: ${{ github.event_name == 'push' && '--rehearse' || '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - id: switch
+        run: |
+          node scripts/mark-presented.mjs $REHEARSE
+          git diff --quiet || echo "changed=true" >> "$GITHUB_OUTPUT"
+      - if: steps.switch.outputs.changed == 'true'
+        run: |
+          git diff
+          npm ci
+          npm run check
+          grep -q "Presented at IIT Madras" out/index.html
+      - if: steps.switch.outputs.changed == 'true'
+        run: |
+          # Same author as the last commit, so Vercel accepts it as the owner's.
+          git config user.name "$(git log -1 --format=%an)"
+          git config user.email "$(git log -1 --format=%ae)"
+          git commit -m "Mark the IRIS'27 paper as presented" src/content/research.ts
+          git push ${REHEARSE:+--dry-run} origin HEAD:main

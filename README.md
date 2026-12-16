@@ -47,7 +47,7 @@ npx serve out    # preview the production build
 
 Rules the content follows: no invented metrics, no fake buttons. A project shows **Visit live project** only when `live` is set, and **View source on GitHub** only when `source` is set; otherwise its `noLiveNote` / `noSourceNote` text is shown.
 
-**The research paper** is in `src/content/research.ts`. It has been selected for a poster presentation, not published. Change `status` when that changes, and keep "co-author": the other authors are not named.
+**The research paper** is in `src/content/research.ts`. It has been selected for a poster presentation, not published. On 4 January 2027 a scheduled GitHub Action sets `presented: true`, and the site changes from "Presenting" to "Presented". If the presentation does not happen, delete `.github/workflows/paper-presented.yml` before then. Keep "co-author": the other authors are not named.
 
 ## Publishing
 

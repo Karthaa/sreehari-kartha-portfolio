@@ -13,7 +13,7 @@ export function Research() {
 
         {paper.verified ? (
           <article className="mt-14 lg:mt-20">
-            <p className="text-[1.2rem] font-semibold text-[var(--pop)]">{paper.status}</p>
+            <p className="text-[1.2rem] font-semibold text-[var(--pop)]">{(paper.presented ? paper.done : paper.upcoming).status}</p>
             <h3 className="heading mt-3 max-w-[30ch] text-[clamp(1.9rem,3.8vw,4rem)]">
               {paper.title.split(/(\S+-\S+)/).map((part, i) =>
                 i % 2 ? (
