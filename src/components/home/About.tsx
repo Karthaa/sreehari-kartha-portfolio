@@ -33,7 +33,7 @@ export function About() {
   }, []);
 
   return (
-    <section id="about" ref={root} data-tone aria-labelledby="about-title" className="tone relative" style={{ ["--bg" as string]: "#dce6e6" }}>
+    <section id="about" ref={root} data-tone aria-labelledby="about-title" className="tone after-mist relative" style={{ ["--bg" as string]: "#dce6e6" }}>
       <div className="grid short:grid-cols-2 lg:grid-cols-2">
         <div className="top-0 self-start overflow-hidden short:sticky short:order-2 short:h-[100svh] lg:sticky lg:order-2 lg:h-[100svh]">
           <div data-photo className="relative aspect-square w-full origin-[52%_36%] short:aspect-auto short:h-full lg:aspect-auto lg:h-full">

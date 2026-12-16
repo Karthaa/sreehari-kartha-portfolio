@@ -1,15 +1,34 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { lookingFor, site } from "@/content/profile";
 import { ResumeLink } from "@/components/ui/ResumeLink";
 import { useSmoothScroll } from "@/components/motion/SmoothScroll";
 
-/** In the photo he looks up and to the left; the headline sits where he is looking. */
+gsap.registerPlugin(ScrollTrigger);
+
+/**
+ * In the photo he looks up and to the left; the headline sits where he is looking.
+ * The page opened at dawn; here the camera pulls back and the light falls to dusk.
+ */
 export function Contact() {
   const [copied, setCopied] = useState(false);
   const { scrollTo } = useSmoothScroll();
+
+  const root = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const mm = gsap.matchMedia(root);
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap
+        .timeline({ defaults: { ease: "none", duration: 1 }, scrollTrigger: { trigger: "[data-last]", start: "top 90%", end: "bottom bottom", scrub: 0.5 } })
+        .fromTo("[data-last-photo]", { scale: 1.3 }, { scale: 1 }, 0)
+        .fromTo("[data-dusk]", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.4);
+    });
+    return () => mm.revert();
+  }, []);
 
   const copy = async () => {
     try {
@@ -24,6 +43,7 @@ export function Contact() {
   return (
     <section
       id="contact"
+      ref={root}
       data-tone
       aria-labelledby="contact-title"
       className="tone relative"
@@ -77,7 +97,8 @@ export function Contact() {
             </a>
           </footer>
         </div>
-        <div className="relative aspect-[3/4] short:aspect-auto lg:aspect-auto">
+        <div data-last className="relative aspect-[3/4] overflow-hidden short:aspect-auto lg:aspect-auto">
+          <div data-last-photo className="absolute inset-0 origin-[45%_75%]">
           <Image
             src="/media/portrait/forest.webp"
             alt="Sreehari S Kartha looking up through the trees, with forested hills behind"
@@ -85,6 +106,8 @@ export function Contact() {
             sizes="(min-width: 1024px) 45vw, 100vw"
             className="object-cover object-[50%_80%]"
           />
+          </div>
+          <div data-dusk aria-hidden="true" className="dusk absolute inset-0" />
         </div>
       </div>
     </section>

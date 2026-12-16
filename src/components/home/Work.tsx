@@ -52,6 +52,13 @@ export function Work() {
             { yPercent: 0, scale: 1, opacity: 1 },
             { yPercent: -10, scale: 0.94, opacity: 0.25, ease: "none", scrollTrigger: { trigger: next, start: "top bottom", end: "top top", scrub: 0.3 } },
           );
+        // Each new scene arrives as a small film frame that grows to fill the screen.
+        if (s.previousElementSibling?.classList.contains("scene") && window.matchMedia("(min-height: 600px)").matches)
+          gsap.fromTo(
+            s.querySelector(".scene-inner"),
+            { scale: 0.8, transformOrigin: "50% 0%" },
+            { scale: 1, ease: "none", scrollTrigger: { trigger: s, start: "top 95%", end: "top top", scrub: 0.3 } },
+          );
         // The screenshot opens from the middle, like a pair of doors.
         const shot = s.querySelector("[data-shot]");
         if (shot)

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -10,7 +10,7 @@ const vertex = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
 /** Layered noise, bent by a second layer, kept to the valley and cleared around the pointer. */
 const fragment = `
 precision highp float;
-uniform vec2 r; uniform float t; uniform vec3 m;
+uniform vec2 r; uniform float t; uniform vec3 m; uniform float g;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
   return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
@@ -24,11 +24,14 @@ void main(){
   float d=distance(vec2(u.x*a,u.y),vec2(m.x*a,m.y));
   float clear=1.-m.z*(1.-smoothstep(.04,.34,d));
   float k=smoothstep(.38,.82,f)*band*clear*.9;
-  gl_FragColor=vec4(vec3(.9,.945,.945)*k,k);
+  // As the camera flies in (g), the mist leaves the valley and fills the frame.
+  float fill=smoothstep(1.-g*1.5,1.6-g*1.5,f+.35*(1.-u.y));
+  k=max(k,fill);
+  gl_FragColor=vec4(mix(vec3(.9,.945,.945),vec3(.863,.902,.902),g)*k,k);
 }`;
 
 /** Monsoon mist over the valley. Decorative: without WebGL or with reduced motion it is absent. */
-export function Mist({ className = "" }: { className?: string }) {
+export function Mist({ className = "", fog }: { className?: string; fog?: RefObject<{ v: number }> }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -54,7 +57,7 @@ export function Mist({ className = "" }: { className?: string }) {
       gl.enableVertexAttribArray(corner);
       gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
       const at = (k: string) => gl.getUniformLocation(program, k);
-      const [uR, uT, uM] = [at("r"), at("t"), at("m")];
+      const [uR, uT, uM, uG] = [at("r"), at("t"), at("m"), at("g")];
 
       // Mist is soft, so a third of the resolution is plenty.
       const size = () => {
@@ -87,6 +90,7 @@ export function Mist({ className = "" }: { className?: string }) {
         gl.uniform2f(uR, el.width, el.height);
         gl.uniform1f(uT, time + 40);
         gl.uniform3f(uM, m.x, m.y, m.z);
+        gl.uniform1f(uG, fog?.current?.v ?? 0);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       };
       gsap.ticker.add(tick);
@@ -100,7 +104,7 @@ export function Mist({ className = "" }: { className?: string }) {
       };
     });
     return () => mm.revert();
-  }, []);
+  }, [fog]);
 
   return <canvas ref={ref} aria-hidden="true" className={`pointer-events-none absolute inset-0 h-full w-full motion-reduce:hidden ${className}`} />;
 }

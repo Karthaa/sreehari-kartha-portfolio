@@ -147,7 +147,7 @@ html.lenis body {
 /* ---------- Hero: the photo is a stage, the name stands between its layers ---------- */
 .hero {
   --sw: max(100vw, 177.78svh);
-  height: 190svh;
+  height: 235svh;
 }
 .hero-stage {
   position: absolute;
@@ -195,8 +195,63 @@ html.lenis body {
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-name span span {
-    animation: ink 1.5s var(--ease-out-expo) both;
-    animation-delay: calc(var(--i) * 60ms);
+    animation: ink 2s var(--ease-out-expo) both;
+    animation-delay: calc(0.5s + var(--i) * 80ms);
+  }
+}
+/* Dawn, once, as the page opens. Without motion it is simply day. */
+.hero-night,
+.hero-sun,
+.hero-bar {
+  position: absolute;
+  pointer-events: none;
+}
+.hero-night {
+  inset: 0;
+  background: linear-gradient(#1b3f52, #0b2022 45%, #06140e);
+  mix-blend-mode: multiply;
+  opacity: 0;
+}
+.hero-sun {
+  inset: -20% -10% 35%;
+  background: radial-gradient(60% 42% at 74% 46%, #ffc247, #ffc24755 38%, transparent 72%);
+  mix-blend-mode: soft-light;
+  opacity: 0;
+}
+.hero-bar {
+  inset-inline: 0;
+  height: 13svh;
+  background: var(--color-forest);
+  transform: scaleY(0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The next section rises while the mist still fills the frame, so nothing is left empty. */
+  .after-mist {
+    margin-top: -55svh;
+  }
+  .hero-night {
+    animation: night 3.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  .hero-sun {
+    animation: sun 5.5s ease-in-out both;
+  }
+  .hero-bar {
+    animation: bars 1.9s 0.5s cubic-bezier(0.7, 0, 0.2, 1) both;
+  }
+}
+@keyframes night {
+  from {
+    opacity: 0.9;
+  }
+}
+@keyframes sun {
+  45% {
+    opacity: 1;
+  }
+}
+@keyframes bars {
+  from {
+    transform: scaleY(1);
   }
 }
 @keyframes ink {
@@ -206,6 +261,14 @@ html.lenis body {
   to {
     font-weight: 800;
   }
+}
+
+/* ---------- The last shot: dusk ---------- */
+.dusk {
+  /* Kept off the figure, so he stays clear as the sky changes. */
+  background: linear-gradient(#f0a060, #d99a80 40%, #a9b4c4);
+  mask-image: radial-gradient(38% 42% at 50% 78%, #0005 45%, #000);
+  mix-blend-mode: multiply;
 }
 
 /* ---------- Work scenes: each one is pinned, and the next slides over it ---------- */
