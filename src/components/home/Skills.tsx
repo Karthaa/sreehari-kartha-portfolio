@@ -12,6 +12,16 @@ const weight = [
   { fontWeight: 800, fontStretch: "125%" },
 ];
 
+/** Skills a project here uses, group by group, then everything else in one row that says so. */
+const rows = [
+  ...skillGroups.map((g) => ({ title: g.title, note: "", items: g.items.filter((s) => s.evidence?.length) })),
+  {
+    title: "Working knowledge",
+    note: "From coursework, certifications and smaller builds, not the four projects above",
+    items: skillGroups.flatMap((g) => g.items.filter((s) => !s.evidence?.length)),
+  },
+];
+
 export function Skills() {
   const [focus, setFocus] = useState<ProjectSlug | null>(null);
   return (
@@ -22,7 +32,7 @@ export function Skills() {
             Toolkit
           </h2>
           <p className="max-w-[46ch] text-[1.2rem]">
-            The heavier the word, the more of the projects above use it. The light ones come from coursework, certifications and smaller builds.
+            Used in the projects above: the heavier the word, the more of them use it. Pick a project to see its own set.
           </p>
         </div>
 
@@ -41,10 +51,15 @@ export function Skills() {
         </div>
 
         <div className="mt-14 space-y-12">
-          {skillGroups.map((g) => (
+          {rows.map((g) => (
             <div key={g.title} className="grid gap-3 lg:grid-cols-[15rem_1fr] lg:gap-10">
-              <h3 className="pt-2 text-[1.2rem] font-semibold leading-tight">{g.title}</h3>
-              <ul className="flex flex-wrap items-baseline gap-x-[0.7em] gap-y-1 text-[clamp(1.7rem,3.5vw,3.6rem)] leading-[1.08]">
+              <div className="pt-2">
+                <h3 className="text-[1.2rem] font-semibold leading-tight">{g.title}</h3>
+                {g.note ? <p className="dim mt-2 max-w-[30ch]">{g.note}</p> : null}
+              </div>
+              <ul
+                className={`flex flex-wrap items-baseline gap-x-[0.7em] gap-y-1 leading-[1.08] ${g.note ? "text-[clamp(1.4rem,2.2vw,2.2rem)]" : "text-[clamp(1.7rem,3.5vw,3.6rem)]"}`}
+              >
                 {g.items.map((s) => {
                   const off = focus && !s.evidence?.includes(focus);
                   return (

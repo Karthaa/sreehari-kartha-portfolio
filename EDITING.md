@@ -21,7 +21,7 @@ The site says "graduating 2028". It never mentions the year of study or the seme
 
 1. change `graduated: false` to `graduated: true`
 2. update `lookingFor` (the closing headline), for example to a full-time role
-3. update `role`, which says "in training"
+3. check `role` still fits
 4. check `end` is the year you really graduated
 5. replace the resume PDF
 

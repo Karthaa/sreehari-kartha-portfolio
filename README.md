@@ -1,6 +1,6 @@
 # Sreehari S Kartha
 
-**AI and ML engineer in training, from Kochi, Kerala.** I build research pipelines, models and products, and I show the working.
+**AI/ML engineer, from Kochi, Kerala.** I build research pipelines, models and products, and I show the working.
 
 [**sreehariskartha.vercel.app**](https://sreehariskartha.vercel.app)
 

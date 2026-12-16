@@ -3,7 +3,7 @@ import type { ProjectSlug } from "./projects/types";
 /**
  * `evidence` lists the projects on this site that really use the skill, by
  * slug. The more there are, the heavier the word is set. No evidence is fine:
- * the word is set light.
+ * the word is set light, in its own row at the end.
  */
 export const skillGroups: {
   title: string;

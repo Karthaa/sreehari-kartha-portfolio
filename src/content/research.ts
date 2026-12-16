@@ -22,13 +22,13 @@ export const research = {
       project: "Harvest Lens",
       href: "/work/harvest-lens",
       title: "A crop forecast tested on years it never saw",
-      body: "7,874 forecasts from 2012 to 2019, each made using only earlier years. 72.7% landed within 20% of the real yield, shown beside the simple guess it has to beat.",
+      body: "7,874 forecasts from 2012 to 2019, each made using only earlier years. 72.7% landed within 20% of the real yield, against 72.4% for repeating last season's yield. The gain is on big misses: 9% lower log error.",
     },
     {
       project: "Buddy2Trade",
       href: "/work/buddy2trade",
       title: "Strategy research that tries not to fool itself",
-      body: "Parameter sweeps across 11,000+ variations, judged out of sample over four data splits, with Indian transaction costs modelled before any result is taken seriously.",
+      body: "Parameter sweeps across 11,000+ variations, judged out of sample over four data splits, with Indian transaction costs modelled before any result is taken seriously. I publish no performance figures until paper trading backs them up.",
     },
   ],
   paper: {

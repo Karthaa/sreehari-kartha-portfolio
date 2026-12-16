@@ -11,7 +11,7 @@ export const spacego: Project = {
   drawing: {
     kind: "plans",
     count: 64,
-    caption: "real Kochi venues in the directory. One floor plan each.",
+    caption: "real Kochi venues in the directory, one floor plan each. Those whose owners have not joined are marked 'Not on SpaceGo yet'.",
   },
   year: "Nov – Dec 2026",
   role: "Product and engineering, end to end",

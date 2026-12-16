@@ -27,7 +27,7 @@ export const site = {
   firstName: "Sreehari",
   lastName: "S Kartha",
   /** In the browser tab and the first line of the site. */
-  role: "AI and ML engineer in training",
+  role: "AI/ML engineer",
   /** The rest of that first line. */
   intro: "I build research pipelines, models and products, and I show the working.",
   location: "Kochi, Kerala, India",
