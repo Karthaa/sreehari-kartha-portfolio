@@ -18,6 +18,13 @@ export const journey: {
     link: { label: "Read the SpaceGo case study", href: "/work/spacego" },
   },
   {
+    when: "Sep 2026",
+    title: "Top 10 of 200+ teams",
+    org: "Anavandi Hackathon, Munnar",
+    kind: "Hackathon",
+    body: "Built JanaSeva, a location-aware platform that helps people find public toilets and drinking water nearby and report problems with them.",
+  },
+  {
     when: "2025 & 2026",
     title: "RoboVerse Head",
     org: "Jain Future Summit",
@@ -52,8 +59,8 @@ export const achievements = [
     detail: "2025 and 2026",
   },
   {
-    title: "Selected, Anavandi Hackathon, Munnar",
-    detail: "From 200+ teams. JanaSeva, a location-aware sanitation and drinking-water platform",
+    title: "Top 10 of 200+ teams, Anavandi Hackathon, Munnar",
+    detail: "JanaSeva, a location-aware sanitation and drinking-water platform",
   },
 ];
 
@@ -88,16 +95,6 @@ export const alsoBuilt = [
     name: "CareShore",
     note: "International patient coordination for Kerala's hospitals",
     href: "https://careshore-kerala.vercel.app",
-  },
-  {
-    name: "Greenline Solar",
-    note: "Website and enquiry inbox for a solar installer in Thrissur",
-    href: "https://greenlinesolarplus.com",
-  },
-  {
-    name: "Sreehari Catering",
-    note: "Website for a pure vegetarian sadya caterer in Ernakulam",
-    href: "https://sreeharicatering.com",
   },
 ];
 
