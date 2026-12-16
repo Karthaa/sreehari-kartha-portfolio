@@ -3,11 +3,11 @@
 import { useEffect, useRef, type RefObject } from "react";
 import { gsap } from "gsap";
 
-const FRAMES = 54;
+const FRAMES = 57;
 const src = (i: number) => `/media/walk/${String(i).padStart(2, "0")}.webp`;
 
 /**
- * He walks out of the mist. The frames are his own clip with the room removed;
+ * He walks out of the mist. The frames are his own clip, restyled with a suit in Gemini, with the room removed;
  * the scroll turns them (p.v from 0 to 1). Far away he is only a shape in the haze.
  * The frames load after the page itself, and never for reduced motion.
  */
@@ -76,7 +76,7 @@ export function Walk({ p }: { p: RefObject<{ v: number }> }) {
     <div data-walk aria-hidden="true" className="absolute inset-0 overflow-hidden opacity-0">
       <div className="walk-sun" />
       <div className="walk-mist" />
-      <canvas ref={ref} width={809} height={744} className="hero-walk" />
+      <canvas ref={ref} width={720} height={1010} className="hero-walk" />
       <div className="walk-mist walk-mist-near" />
     </div>
   );
