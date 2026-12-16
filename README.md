@@ -2,11 +2,11 @@
 
 **AI and ML engineer in training, from Kochi, Kerala.** I build research pipelines, models and products, and I show the working.
 
-[**sreeharikartha.vercel.app**](https://sreeharikartha.vercel.app)
+[**sreehariskartha.vercel.app**](https://sreehariskartha.vercel.app)
 
-[LinkedIn](https://linkedin.com/in/sreehariskartha) | [GitHub](https://github.com/Karthaa) | [Email](mailto:sreehariskartha123@gmail.com) | [Resume](https://sreeharikartha.vercel.app/Sreehari-S-Kartha-Resume.pdf)
+[LinkedIn](https://linkedin.com/in/sreehariskartha) | [GitHub](https://github.com/Karthaa) | [Email](mailto:sreehariskartha123@gmail.com) | [Resume](https://sreehariskartha.vercel.app/Sreehari-S-Kartha-Resume.pdf)
 
-[![The home page of Sreehari S Kartha's portfolio](docs/home.webp)](https://sreeharikartha.vercel.app)
+[![The home page of Sreehari S Kartha's portfolio](docs/home.webp)](https://sreehariskartha.vercel.app)
 
 This repository is the source of my personal portfolio. It is where I show what I have built, how I tested it, and what it cannot do yet. I study Computer Science and Engineering (AI & ML) at Jain (Deemed-to-be University), Kochi, graduating in 2028, and work as an AI Engineer Intern at Orunbase.
 
@@ -14,10 +14,10 @@ This repository is the source of my personal portfolio. It is where I show what 
 
 | Project | What it is | Links |
 |---|---|---|
-| **Buddy2Trade** | A personal research system for Indian equities that is built to doubt its own results | [Case study](https://sreeharikartha.vercel.app/work/buddy2trade/) |
-| **Harvest Lens** | Crop yield forecasts for 30 Indian states, tested only on years the model had never seen | [Case study](https://sreeharikartha.vercel.app/work/harvest-lens/), [live](https://harvest-lens-opal.vercel.app), [code](https://github.com/Karthaa/harvest-lens) |
-| **SpaceGo** | Book any space in Kochi by the hour or the day, with an MCP server for AI assistants | [Case study](https://sreeharikartha.vercel.app/work/spacego/), [code](https://github.com/Karthaa/spacego-2) |
-| **Kshetra Sannidhi** | A source-backed record of Kerala temples, with a Malayalam calendar engine | [Case study](https://sreeharikartha.vercel.app/work/kshetra-sannidhi/), [live](https://kshetra-sannidhi.vercel.app), [code](https://github.com/Karthaa/kshetra-sannidhi) |
+| **Buddy2Trade** | A personal research system for Indian equities that is built to doubt its own results | [Case study](https://sreehariskartha.vercel.app/work/buddy2trade/) |
+| **Harvest Lens** | Crop yield forecasts for 30 Indian states, tested only on years the model had never seen | [Case study](https://sreehariskartha.vercel.app/work/harvest-lens/), [live](https://harvest-lens-opal.vercel.app), [code](https://github.com/Karthaa/harvest-lens) |
+| **SpaceGo** | Book any space in Kochi by the hour or the day, with an MCP server for AI assistants | [Case study](https://sreehariskartha.vercel.app/work/spacego/), [code](https://github.com/Karthaa/spacego-2) |
+| **Kshetra Sannidhi** | A source-backed record of Kerala temples, with a Malayalam calendar engine | [Case study](https://sreehariskartha.vercel.app/work/kshetra-sannidhi/), [live](https://kshetra-sannidhi.vercel.app), [code](https://github.com/Karthaa/kshetra-sannidhi) |
 
 ## How it is built
 

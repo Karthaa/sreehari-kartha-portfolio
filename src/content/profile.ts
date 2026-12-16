@@ -32,7 +32,7 @@ export const site = {
   intro: "I build research pipelines, models and products, and I show the working.",
   location: "Kochi, Kerala, India",
   /** The public address, without a slash at the end. Change it here if the site moves. */
-  url: "https://sreeharikartha.vercel.app",
+  url: "https://sreehariskartha.vercel.app",
   /** Proves to Google Search Console that the site is Sreehari's. Keep it. */
   googleVerification: "YHXHqAQDs87n-PtUJoiVZfe08-vN5uQU424jHoJ3gg8",
   /** Other ways people write the name, so search engines connect them. Not shown on the page. */

@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "description": "Portfolio of Sreehari S Kartha, AI and ML engineer in training, Kochi",
-  "homepage": "https://sreeharikartha.vercel.app",
-  "author": "Sreehari S Kartha (https://sreeharikartha.vercel.app)",
+  "homepage": "https://sreehariskartha.vercel.app",
+  "author": "Sreehari S Kartha (https://sreehariskartha.vercel.app)",
   "engines": {
     "node": ">=20.9"
   },
