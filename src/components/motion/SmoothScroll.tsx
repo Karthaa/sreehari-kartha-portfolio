@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { gsap } from "gsap";
@@ -39,6 +39,11 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     },
   }));
 
+  // Lay out the whole page now, before any scroll animation measures it (see globals.css).
+  useLayoutEffect(() => {
+    document.documentElement.dataset.ready = "";
+  }, []);
+
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const coarse = window.matchMedia("(pointer: coarse)").matches;
@@ -58,8 +63,12 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
   }, []);
 
   // New route: start at the top, recalculate triggers once layout settles.
+  // The first page is left alone, so a refresh keeps the reader's place.
+  const shown = useRef(pathname);
   useEffect(() => {
-    if (!window.location.hash) {
+    const moved = shown.current !== pathname;
+    shown.current = pathname;
+    if (moved && !window.location.hash) {
       lenisRef.current?.scrollTo(0, { immediate: true });
       window.scrollTo(0, 0);
     }

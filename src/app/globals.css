@@ -208,6 +208,13 @@ html.lenis body {
   }
 }
 
+/* Until the scripts are ready, sections below the opening are not laid out, so the
+   first picture appears about twice as fast on a slow phone. */
+html:not([data-ready]) main > section ~ section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 2000px;
+}
+
 /* ---------- Work scenes: each one is pinned, and the next slides over it ---------- */
 .scene-inner {
   min-height: 100svh;

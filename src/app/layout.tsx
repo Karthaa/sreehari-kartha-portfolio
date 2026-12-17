@@ -31,9 +31,15 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#10291d" };
 
+/** A link to a section, a refresh or the back button needs real heights at once, to land in the right place. */
+const landing = `if(location.hash||performance.getEntriesByType("navigation")[0]?.type!=="navigate")document.documentElement.dataset.ready=""`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${anek.variable} ${anekMl.variable} antialiased`}>
+    <html lang="en" className={`${anek.variable} ${anekMl.variable} antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: landing }} />
+      </head>
       <body className="min-h-svh">
         <SmoothScroll>
           <Nav />
