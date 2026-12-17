@@ -43,8 +43,8 @@ export function Contact() {
               <a href={`mailto:${site.contact.email}`} className="btn border-paddy! bg-paddy! text-forest! hover:bg-paper!">
                 Email me
               </a>
-              <button type="button" onClick={copy} className="btn btn-line">
-                <span aria-live="polite">{copied ? "Address copied" : "Copy my address"}</span>
+              <button type="button" onClick={copy} className={`btn ${copied ? "border-paddy! bg-paddy! text-forest!" : "btn-line"}`}>
+                <span aria-live="polite">{copied ? "Address copied ✓" : "Copy my address"}</span>
               </button>
             </div>
             <p className="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-[1.2rem]">
@@ -58,8 +58,11 @@ export function Contact() {
               <span className="break-all py-1">{site.contact.email}</span>
             </p>
           </div>
-          <footer className="stack:order-3 stack:px-5 stack:py-8 stack:sm:px-10 flex flex-wrap items-end justify-between gap-6">
-            <p>
+          <footer className="stack:order-3 stack:px-5 stack:py-8 stack:sm:px-10 flex flex-wrap items-end justify-between gap-6 phone:gap-4">
+            <span className="relative hidden h-28 w-[5.25rem] overflow-hidden phone:block">
+              <Image src="/media/portrait/forest-small.webp" alt="Sreehari S Kartha looking up through the trees" fill sizes="84px" className="object-cover" />
+            </span>
+            <p className="phone:mr-auto">
               <span lang="ml" className="block font-ml text-[2.2rem] font-bold leading-tight">
                 ശ്രീഹരി
               </span>
@@ -77,7 +80,7 @@ export function Contact() {
             </a>
           </footer>
         </div>
-        <div className="relative aspect-[3/4] short:aspect-auto lg:aspect-auto">
+        <div className="relative aspect-[3/4] phone:hidden short:aspect-auto lg:aspect-auto">
           <Image
             src="/media/portrait/forest.webp"
             alt="Sreehari S Kartha looking up through the trees, with forested hills behind"

@@ -69,6 +69,7 @@ Replace `public/Sreehari-S-Kartha-Resume.pdf` and keep the file name. Every Resu
 - `Hero.tsx`: the hilltop photo in two layers (`hill-plate.webp`, the empty valley, and `hill-cutout.webp`, the figure) with the name between them. Layers shift with the scroll and, on desktop, the pointer.
 - `Mist.tsx`: a small WebGL mist at a third of the resolution. It clears around the pointer, stops off screen, and is absent without WebGL.
 - `About.tsx`: the photo starts close on the face and opens out to the palms.
+- On an upright phone (the `phone:` variant) his photos stay small and the opening does not zoom in on him. `*-small.webp` are the phone crops.
 - `Work.tsx`: one pinned scene per project; each next one slides over the last, which sinks back. Titles hold their lines while their weight changes.
 - `CountField.tsx`: drawings ease towards the scroll position and react to the pointer or a finger. They stop painting off screen, and slow machines paint every other frame.
 - `Road.tsx`: the road in Journey, measured from the list beside it, so adding an entry adds a milestone.

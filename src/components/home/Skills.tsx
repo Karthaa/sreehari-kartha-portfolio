@@ -43,7 +43,7 @@ export function Skills() {
               type="button"
               aria-pressed={focus === k}
               onClick={() => setFocus((f) => (f === k ? null : k))}
-              className="min-h-11 border-2 border-[var(--fg)] px-4 pt-1 font-semibold transition-colors hover:bg-paper aria-pressed:bg-[var(--fg)] aria-pressed:text-[var(--bg)]"
+              className="press min-h-11 border-2 border-[var(--fg)] px-4 pt-1 font-semibold hover:bg-paper aria-pressed:bg-[var(--fg)] aria-pressed:text-[var(--bg)]"
             >
               {title}
             </button>

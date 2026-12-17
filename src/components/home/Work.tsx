@@ -90,7 +90,7 @@ export function Work() {
                     </ViewTransition>
                     <div className={`mt-4 grid gap-5 md:mt-6 ${shot ? "" : "md:grid-cols-[minmax(0,1fr)_auto] md:items-end"}`}>
                       <p className="max-w-[44ch] text-[1.15rem] font-medium leading-snug md:text-[clamp(1.2rem,1.6vw,1.6rem)]">{p.tagline}</p>
-                      <div className="flex flex-wrap gap-3">
+                      <div className="flex flex-wrap gap-3 phone:gap-2">
                         <Link href={`/work/${p.slug}`} className="btn">
                           Read the case study
                         </Link>
@@ -121,7 +121,7 @@ export function Work() {
           <ul className="mt-8">
             {alsoBuilt.map((a) => (
               <li key={a.name} className="border-t-2 border-[var(--fg)]">
-                <a href={a.href} target="_blank" rel="noreferrer" className="group grid gap-2 py-6 md:grid-cols-2 md:items-baseline">
+                <a href={a.href} target="_blank" rel="noreferrer" className="press group grid origin-left gap-2 py-6 md:grid-cols-2 md:items-baseline">
                   <span className="display text-[clamp(2.6rem,6vw,6rem)] transition-colors group-hover:text-[var(--pop)]">{a.name}</span>
                   <span className="max-w-[40ch] text-[1.2rem]">
                     {a.note}

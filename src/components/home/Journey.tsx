@@ -18,16 +18,16 @@ export function Journey() {
           <Ink id="journey-title" className="display text-[clamp(3.4rem,11vw,13rem)]">
             The road so far
           </Ink>
-          <figure>
+          <figure className="phone:flex phone:items-end phone:gap-4">
             <Image
               src={journeyPhoto.src}
               alt={journeyPhoto.alt}
               width={journeyPhoto.width}
               height={journeyPhoto.height}
               sizes="(min-width: 1024px) 36vw, 100vw"
-              className="h-auto w-full"
+              className="h-auto w-full phone:w-[42%]"
             />
-            <figcaption className="dim mt-3">{journeyPhoto.caption}</figcaption>
+            <figcaption className="dim mt-3 phone:mt-0 phone:max-w-[16ch] phone:leading-snug">{journeyPhoto.caption}</figcaption>
           </figure>
         </div>
 

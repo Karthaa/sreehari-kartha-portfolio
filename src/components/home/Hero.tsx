@@ -30,11 +30,13 @@ export function Hero() {
   useEffect(() => {
     const mm = gsap.matchMedia(root);
     mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // On a phone he stays his size: the depth comes from the name and the valley.
+      const upright = window.matchMedia("(max-width: 767px) and (orientation: portrait)").matches;
       gsap
         .timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: root.current, start: "top top", end: "bottom bottom", scrub: 0.5 } })
         .to("[data-back]", { scale: 1.12 }, 0)
         .to("[data-name]", { yPercent: -22, scale: 1.16 }, 0)
-        .to("[data-front]", { scale: 1.5 }, 0)
+        .to("[data-front]", { scale: upright ? 1.06 : 1.5 }, 0)
         .to("[data-copy]", { autoAlpha: 0, y: -50, duration: 0.25 }, 0);
     });
     mm.add("(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)", () => {
@@ -80,7 +82,7 @@ export function Hero() {
 
         <Mist />
 
-        <div data-front className="hero-stage">
+        <div data-front className="hero-stage hero-figure">
           <Image
             src="/media/portrait/hill-cutout.webp"
             alt="Sreehari S Kartha in sunglasses and a palm-print shirt, on a hilltop above green Kerala countryside"

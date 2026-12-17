@@ -22,6 +22,9 @@
 /* One column: phones held upright and tablets. */
 @custom-variant stack (@media (max-width: 1023px) and (not ((max-height: 500px) and (orientation: landscape))));
 
+/* A phone held upright. */
+@custom-variant phone (@media (max-width: 767px) and (not ((max-height: 500px) and (orientation: landscape))));
+
 @layer base {
   :root {
     --bg: var(--color-paper);
@@ -31,6 +34,7 @@
   html {
     background: var(--color-forest);
     -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent; /* .btn, .link and .press answer a tap themselves */
     scrollbar-color: var(--color-leaf) var(--color-haze);
   }
   body {
@@ -102,7 +106,14 @@ html.lenis body {
     border: 2px solid var(--fg);
     transition:
       background-color 0.2s,
-      color 0.2s;
+      color 0.2s,
+      scale 0.35s var(--ease-out-expo);
+  }
+  @media (max-width: 767px) {
+    .btn {
+      padding-inline: 1rem;
+      font-size: 1rem;
+    }
   }
   /* Hover colours only where there is a real hover, or they stick after a tap. */
   @media (hover: hover) {
@@ -111,8 +122,23 @@ html.lenis body {
       color: var(--fg);
     }
   }
+  /* Pressed: down at once, back up slowly, so even a quick tap is seen. */
+  .press {
+    transition:
+      scale 0.35s var(--ease-out-expo),
+      color 0.2s,
+      background-color 0.2s;
+  }
+  .btn:active,
+  .press:active {
+    scale: 0.96;
+    transition-duration: 0.06s;
+  }
   .btn:active {
-    opacity: 0.75;
+    opacity: 0.85;
+  }
+  .link:active {
+    text-decoration-thickness: 4px;
   }
   .btn-line {
     background: transparent;
@@ -185,6 +211,18 @@ html.lenis body {
     line-height: 0.74;
   }
 }
+/* On an upright phone the figure is smaller and stands above the text. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .hero {
+    height: 160svh;
+  }
+  .hero-figure {
+    bottom: 12svh;
+    width: calc(var(--sw) * 0.74);
+    left: calc(50vw - 0.475 * 0.74 * var(--sw));
+    mask-image: linear-gradient(#000 66%, transparent 97%);
+  }
+}
 @media (max-height: 500px) and (orientation: landscape) {
   .hero-name {
     flex-direction: row;
@@ -226,7 +264,7 @@ html:not([data-ready]) main > section ~ section {
   /* Less thumb work on a phone. */
   @media (max-width: 767px) {
     .scene {
-      height: 280svh;
+      height: 230svh;
     }
   }
   /* A project without a drawing has less to wait for. */
@@ -244,6 +282,35 @@ html:not([data-ready]) main > section ~ section {
     contain: strict; /* a title changing weight never re-lays out the rest of the page */
   }
 }
+/* ---------- Phone menu: drops in like a blind, and its links follow ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .menu {
+    clip-path: inset(0 0 100% 0);
+    transition:
+      clip-path 0.45s var(--ease-out-expo),
+      display 0.45s allow-discrete,
+      overlay 0.45s allow-discrete;
+  }
+  .menu[open] {
+    clip-path: inset(0);
+  }
+  .menu[open] li {
+    animation: rise 0.6s var(--ease-out-expo) both;
+    animation-delay: calc(60ms + var(--i) * 40ms);
+  }
+  @starting-style {
+    .menu[open] {
+      clip-path: inset(0 0 100% 0);
+    }
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
 /* ---------- Page changes: the project title carries you into its case study ---------- */
 ::view-transition-group(.morph) {
   animation-duration: 0.7s;

@@ -103,7 +103,7 @@ export function Nav() {
         </nav>
       </header>
 
-      <dialog ref={menu} aria-label="Menu" className="tone m-0 h-dvh max-h-none w-screen max-w-none px-5 pb-8 pt-2" style={{ ["--bg" as string]: "#d5ec55" }}>
+      <dialog ref={menu} aria-label="Menu" className="menu tone m-0 h-dvh max-h-none w-screen max-w-none px-5 pb-8 pt-2" style={{ ["--bg" as string]: "#d5ec55" }}>
         <div className="flex h-full flex-col justify-between">
           <div className="flex justify-end">
             <button type="button" className="min-h-11 px-1 font-semibold" onClick={() => menu.current?.close()}>
@@ -111,9 +111,9 @@ export function Nav() {
             </button>
           </div>
           <ul>
-            {[{ id: "about", label: "About" }, links[0], { id: "skills", label: "Toolkit" }, ...links.slice(1)].map((l) => (
-              <li key={l.id}>
-                <Link href={`/#${l.id}`} onClick={(e) => go(e, l.id)} className="display block py-1.5 text-[clamp(3rem,17vw,5.5rem)]">
+            {[{ id: "about", label: "About" }, links[0], { id: "skills", label: "Toolkit" }, ...links.slice(1)].map((l, i) => (
+              <li key={l.id} style={{ ["--i" as string]: i }}>
+                <Link href={`/#${l.id}`} onClick={(e) => go(e, l.id)} className="press display block origin-left py-1.5 text-[clamp(3rem,17vw,5.5rem)]">
                   {l.label}
                 </Link>
               </li>
